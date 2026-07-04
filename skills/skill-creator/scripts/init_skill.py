@@ -109,23 +109,53 @@ Files not intended to be loaded into context, but rather used within the output 
 
 EXAMPLE_SCRIPT = '''#!/usr/bin/env python3
 """
-Example helper script for {skill_name}
+Helper script for {skill_name}.
 
-This is a placeholder script that can be executed directly.
-Replace with actual implementation or delete if not needed.
+Replace this docstring with a description of what this script does.
+Delete this file entirely if the skill does not need a helper script.
 
-Example real scripts from other skills:
-- pdf/scripts/fill_fillable_fields.py - Fills PDF form fields
-- pdf/scripts/convert_pdf_to_images.py - Converts PDF pages to images
+Usage:
+    python {skill_name}.py <input> [--output OUTPUT]
+
+Real examples from other skills:
+- pdf/scripts/fill_fillable_fields.py  -- Fills PDF form fields
+- pdf/scripts/convert_pdf_to_images.py -- Converts PDF pages to images
 """
 
-def main():
-    print("This is an example script for {skill_name}")
-    # TODO: Add actual script logic here
-    # This could be data processing, file conversion, API calls, etc.
+import argparse
+import sys
+
+
+def process(input_path: str, output_path: str | None) -> int:
+    """Core processing logic -- replace with your actual implementation."""
+    if input_path == "-":
+        data = sys.stdin.read()
+    else:
+        with open(input_path, encoding="utf-8") as fh:
+            data = fh.read()
+
+    # Replace this block with the real transformation.
+    result = data
+
+    if output_path:
+        with open(output_path, "w", encoding="utf-8") as fh:
+            fh.write(result)
+    else:
+        sys.stdout.write(result)
+
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Helper script for {skill_name}")
+    parser.add_argument("input", help="Input file path (use - for stdin)")
+    parser.add_argument("--output", "-o", help="Output file path (default: stdout)")
+    args = parser.parse_args()
+    return process(args.input, args.output)
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
 '''
 
 EXAMPLE_REFERENCE = """# Reference Documentation for {skill_title}
